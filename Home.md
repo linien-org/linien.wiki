@@ -5,8 +5,8 @@
   * For development versions use a name like `0.4.3.dev1`
 * If required: `scripts/build_fpga_image.sh`
 * Upload to test.pypi.org using `upload_pypi.sh`
-  * Install server on RP manually: pip3 install -i https://test.pypi.org/simple/ linien-server==NEWVERSION
-  * Install client manually: pip3 install -i https://test.pypi.org/simple/ linien==NEWVERSION
+  * Install server on RP manually: `pip3 install -i https://test.pypi.org/simple/ linien-server==NEWVERSION`
+  * Install client manually: `pip3 install -i https://test.pypi.org/simple/ linien==NEWVERSION`
   * Test
 * Upload to regular pypi.org using `upload_pypi.sh`
 * Build standalone client
