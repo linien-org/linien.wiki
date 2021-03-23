@@ -13,7 +13,7 @@
 * Create a github release
 * Flathub release:
   * Corresponding repo is https://github.com/flathub/io.github.hermitdemschoenenleben.linien.git
-  * Edit ìo.github.hermitdemschoenenleben.linien.metainfo.xml`: Create a new `<release>` entry
+  * Edit `io.github.hermitdemschoenenleben.linien.metainfo.xml`: Create a new `<release>` entry
   * `python3-linien.json`:
     * Modify this line: `"echo '0.4.2' > linien/VERSION"`
     * Specify the corresponding commit
