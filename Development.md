@@ -155,7 +155,7 @@ to do this on the platform you want to build the standalone client for). When on
 * Create a github release
 * In the end: Update `latest_version` file in linien repository such that old clients are informed of the new version
 
-### Depricated: flathub release
+### Deprecated: flathub release
 
 
 * Flathub release:
