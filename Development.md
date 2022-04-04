@@ -93,6 +93,46 @@ This fake server just outputs random data. Then you can connect to \"localhost\"
 
 For building the FPGA image, you need to install Xilinx Vivado first. Then, call `scripts/build_fpga_image.sh`. In the end, the bitstream is located at `linien/server/linien.bin`. **Note**: So far, this was tested only with Linux. It should work on Windows 10, though, when calling the script inside Windows Powershell.
 
+## Setting up a Linux build system
+
+The Linux version currently cannot be built with a Github action but has to be built manually. 
+
+
+Currently we use virtual machines / docker images based on ubuntu 20.04. In both cases it is important to install some dependencies:
+
+```
+sudo apt-get install qttools5-dev-tools binutils
+```
+
+One option for a VM is to use a webtop that can be accessed via the browser. Here is a possible `docker-compose.yaml`:
+
+```
+version: "2.1"
+
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: webtop
+    security_opt:
+      - seccomp:unconfined #optional
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin
+      - SUBFOLDER=/ #optional
+      - KEYBOARD=en-us-qwerty #optional
+    volumes:
+      - webtop-data:/config
+    ports:
+      - 3001:3000
+    shm_size: "1gb" #optional
+    restart: no
+
+volumes:
+  webtop-data:
+```
+
+
 ## Releasing a new version
 
 First, update the version number in the `checked_out_repo/linien/VERSION` file. Then you can build and upload the package to pypi using `scripts/upload_pypi.sh`. Finally, build the standalone client using `build_standalone_client.sh` (you have
@@ -110,7 +150,7 @@ to do this on the platform you want to build the standalone client for). When on
   * Test
 * Upload to regular pypi.org using `upload_pypi.sh`
 * Build standalone client
-  * Linux: Use Ubuntu 18.04 VM
+  * Linux: Use Ubuntu VM
   * Windows: Use Github actions
 * Create a github release
 * Flathub release:
