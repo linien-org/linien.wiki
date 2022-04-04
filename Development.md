@@ -1,3 +1,5 @@
+## Cloning the repository
+
 ```bash
 git clone https://github.com/hermitdemschoenenleben/linien.git
 ```
@@ -11,7 +13,7 @@ dev
 
 This ensures that local changes of the server's code are automatically uploaded to RedPitaya when you launch the client. Please note that this only works if `linien-server` is stopped and uninstalled from the RedPitaya which can be done via `ssh`.
 
-### Setting up the development environment
+## Setting up the development environment
 
 It is recommended to setup a dedicated devolpment python environment with the same package versions as the build environments used to create the standalone executables. To do so either use [virtualenv](https://pypi.org/project/virtualenv/) or a conda environment with Python 3.7.10. With ocnda, this is achieved by running
 
@@ -36,7 +38,7 @@ pre-commit install
 
 from the repository's parent directory.
 
-### Architecture
+## Architecture
 
 Linien contains three components:
 * The client: Connects to the server, runs the GUI, etc.
@@ -47,7 +49,7 @@ The communication between the components takes place using [rpyc](https://rpyc.r
 
 For development purposes, you can run the first two components on your local machine to simplify debugging. Only the acquisition process has to run on the RedPitaya. In a production version of linien, server and acquisition process run on RedPitaya.
 
-### Running the code
+## Running the code
 
 Before running the development version check that no production version of the server is running on the RedPitaya by executing `linien_stop_server` on the RedPitaya. Now you need to have an FPGA bitstream at `linien/server/linien.bin`. You have two choices:
 * [Build the gateware](#building-the-fpga-image): this makes sense if you want to change the FPGA programming.
@@ -66,7 +68,7 @@ and you can connect to your RedPitaya.
 If you have set `checked_out_repo/linien/VERSION` to dev ([see above](#development)), this automatically uploads your local code to the RedPitaya and starts the server.
 The FPGA bitstream will also be transferred to the RedPitaya and loaded on the FPGA.
 
-### Run server locally
+## Run server locally
 
 For debugging it may be helpful to execute the server component on
 your machine (e.g. if you want to work on the autolock and want to plot the spectra). In order to make this work, you have to start `/linien/server/acquisition_process.py` on your RedPitaya using SSH. This process provides remote access to the FPGA registers. Then, you can run the server locally and connect to the FPGA registers:
@@ -77,7 +79,7 @@ python3 server/server.py --remote-rp=root:password@rp-f0xxxx.local
 
 Now, you can start the client. **Important**: Be sure not to connect your client to the RedPitaya, but to "localhost" instead.
 
-### Fake server
+## Fake server
 
 If you just want to test the GUI, there is also a fake server that you can run locally on your machine:
 
@@ -87,11 +89,11 @@ python3 server/server.py --fake
 
 This fake server just outputs random data. Then you can connect to \"localhost\" using the client.
 
-### Building the FPGA image
+## Building the FPGA image
 
 For building the FPGA image, you need to install Xilinx Vivado first. Then, call `scripts/build_fpga_image.sh`. In the end, the bitstream is located at `linien/server/linien.bin`. **Note**: So far, this was tested only with Linux. It should work on Windows 10, though, when calling the script inside Windows Powershell.
 
-### Releasing a new version
+## Releasing a new version
 
 First, update the version number in the `checked_out_repo/linien/VERSION` file. Then you can build and upload the package to pypi using `scripts/upload_pypi.sh`. Finally, build the standalone client using `build_standalone_client.sh` (you have
 to do this on the platform you want to build the standalone client for). When on Windows 10, both scripts have to be started in Windows Powershell.
