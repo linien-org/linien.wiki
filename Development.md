@@ -153,6 +153,11 @@ to do this on the platform you want to build the standalone client for). When on
   * Linux: Use Ubuntu VM
   * Windows: Use Github actions
 * Create a github release
+* In the end: Update `latest_version` file in linien repository such that old clients are informed of the new version
+
+### Depricated: flathub release
+
+
 * Flathub release:
   * Corresponding repo is https://github.com/flathub/io.github.hermitdemschoenenleben.linien.git
   * Edit `io.github.hermitdemschoenenleben.linien.metainfo.xml`: Create a new `<release>` entry
@@ -162,4 +167,3 @@ to do this on the platform you want to build the standalone client for). When on
   * `git push`
   * Build should appear here: https://flathub.org/builds/
   * In the end should be available here: https://flathub.org/apps/details/io.github.hermitdemschoenenleben.linien
-* In the end: Update `latest_version` file in linien repository such that old clients are informed of the new version
