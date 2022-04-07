@@ -38,7 +38,7 @@ pre-commit install
 
 from the repository's parent directory. If you don't adhere to these standards there is a bot roaming around on this repository that will complain!
 
-Note that the 
+Note that the code in `gateware`, i.e. the `migen` code should not be formatted with black: the syntax of migen is too different from standard python that applying black leads to horrible formatting. This is recorded in the `pyproject.toml` but it might not be honored by your IDE.
 
 ## 
 
