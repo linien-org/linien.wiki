@@ -30,13 +30,24 @@ pip install -r requirements_dev.txt
 
 from within the python environment.
 
-To automatically checking commits for compliance with [black](https://black.readthedocs.io/en/stable/) code style, run
+To automatically checking commits for compliance with [black](https://black.readthedocs.io/en/stable/) code style and [isort](https://github.com/PyCQA/isort), run
 
 ```
 pre-commit install
 ```
 
-from the repository's parent directory.
+from the repository's parent directory. If you don't adhere to these standards there is a bot roaming around on this repository that will complain!
+
+Note that the 
+
+## 
+
+## Testing
+Our tests are based on `pytest`. To run all tests locally with your current environment, run
+```
+pytest . 
+```
+from the project root. Note that some tests are very slow! You can deselect the slow tests with  the option`-m "not slow"`
 
 ## Architecture
 
