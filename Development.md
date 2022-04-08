@@ -40,7 +40,9 @@ from the repository's parent directory. If you don't adhere to these standards t
 
 Note that the code in `gateware`, i.e. the `migen` code should not be formatted with black: the syntax of migen is too different from standard python that applying black leads to horrible formatting. This is recorded in the `pyproject.toml` but it might not be honored by your IDE.
 
-## 
+## Branching
+
+We use [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) as a branching model. If you use the `git flow` addon: we use the standard settings except for a `v` as the tag prefix.
 
 ## Testing
 Our tests are based on `pytest`. To run all tests locally with your current environment, run
