@@ -1,7 +1,7 @@
 ## Cloning the repository
 
 ```bash
-git clone https://github.com/hermitdemschoenenleben/linien.git
+git clone https://github.com/linien-org/linien.git
 ```
 
 Then, create a file named `checked_out_repo/linien/VERSION` which contains
