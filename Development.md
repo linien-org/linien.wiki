@@ -64,6 +64,8 @@ For development purposes, you can run the first two components on your local mac
 
 ## Running the code
 
+**Note: ** This section seems to be outdated. Until it is updated, have a look at [this issue](https://github.com/linien-org/linien/issues/300) for instructions.
+
 Before running the development version check that no production version of the server is running on the RedPitaya by executing `linien_stop_server` on the RedPitaya. Now you need to have an FPGA bitstream at `linien/server/linien.bin`. You have two choices:
 * [Build the gateware](#building-the-fpga-image): this makes sense if you want to change the FPGA programming.
 * Use the gateware of the latest release: if you just want to work on the python client or server code without touching the FPGA gateware, this approach is right for you as it is way easier:
