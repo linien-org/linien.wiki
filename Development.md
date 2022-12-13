@@ -15,7 +15,7 @@ This ensures that local changes of the server's code are automatically uploaded 
 
 ## Setting up the development environment
 
-It is recommended to setup a dedicated devolpment python environment with the same package versions as the build environments used to create the standalone executables. To do so either use [virtualenv](https://pypi.org/project/virtualenv/) or a conda environment with Python 3.7.10. With ocnda, this is achieved by running
+It is recommended to setup a dedicated devolpment python environment with the same package versions as the build environments used to create the standalone executables. To do so either use [virtualenv](https://pypi.org/project/virtualenv/) or a conda environment with Python 3.7.10. With conda, this is achieved by running
 
 ```
 conda create -n linien_dev python=3.7.10
