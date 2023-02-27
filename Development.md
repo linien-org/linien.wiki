@@ -69,6 +69,20 @@ If everything worked, you should be able to run the GUI by simply running
 linien
 ```
 
+#### Optional: Install fake server
+
+There is the possibility to start a fake server, for example to test the GUI without a RedPitaya. Simply install the `linien-server` package on the computer via
+
+```bash
+cd linien-server
+pip install -e .
+```
+and run the fake server with
+
+```bash
+linien-server --fake
+```
+
 
 ### On the RedPitaya
 
@@ -99,7 +113,7 @@ In addition, you need to install some other requirements by running
 bash linien-server/linien_server/linien_install_requirements.sh
 ```
 
-Once this is done, you should be able to run the server via^
+Once this is done, you should be able to run the server via
 
 ```bash
 linien-server
@@ -117,13 +131,16 @@ from the project root. Note that some tests are very slow! You can deselect the 
 ## Architecture
 
 Linien contains three components:
-* The client: Connects to the server, runs the GUI, etc.
-* The server: Handles connections from the client, runs long-running tasks like the autolock or the optimization algorithm. Connects to the acquisition process for communication with the FPGA.
+* The client (`linien-client`): Connects to the server
+* The server (`linien-server`): Handles connections from the client, runs long-running tasks like the autolock or the optimization algorithm. Connects to the acquisition process for communication with the FPGA.
 * The acquisition process: Handles the low-level communication with the FPGA (reading / writing registers)
 
-The communication between the components takes place using [rpyc](https://rpyc.readthedocs.io/en/latest/).
 
-For development purposes, you can run the first two components on your local machine to simplify debugging. Only the acquisition process has to run on the RedPitaya. In a production version of linien, server and acquisition process run on RedPitaya.
+Furthermore, there is a graphical user interface (`linien-gui`) for the client and a shared library `linien-common`.
+
+The communication between the components uses [rpyc](https://rpyc.readthedocs.io/en/latest/).
+
+For development purposes, you can run the first two components on your local machine to simplify debugging. Only the acquisition process has to run on the RedPitaya. In a production version of linien, server and acquisition process run on the RedPitaya.
 
 ## Running the code
 
@@ -148,24 +165,17 @@ The FPGA bitstream will also be transferred to the RedPitaya and loaded on the F
 
 ## Run server locally
 
-For debugging it may be helpful to execute the server component on
-your machine (e.g. if you want to work on the autolock and want to plot the spectra). In order to make this work, you have to start `/linien/server/acquisition_process.py` on your RedPitaya using SSH. This process provides remote access to the FPGA registers. Then, you can run the server locally and connect to the FPGA registers:
+** Note: **: This does currently (v0.6.0) not seem to work, see issue [#309](https://github.com/linien-org/linien/issues/309).
+
+For debugging it may be helpful to execute the server component on your machine (e.g. if you want to work on the autolock and want to plot the spectra). In order to make this work, you have to start `/linien/server/acquisition_process.py` on your RedPitaya using SSH. This process provides remote access to the FPGA registers. Then, you can run the server locally and connect to the FPGA registers:
 
 ```
-python3 server/server.py --remote-rp=root:password@rp-f0xxxx.local
+linien-server --remote-rp=root:password@rp-f0xxxx.local
 ```
 
-Now, you can start the client. **Important**: Be sure not to connect your client to the RedPitaya, but to "localhost" instead.
+Now, you can start the client.
 
-## Fake server
-
-If you just want to test the GUI, there is also a fake server that you can run locally on your machine:
-
-```bash
-python3 server/server.py --fake
-```
-
-This fake server just outputs random data. Then you can connect to \"localhost\" using the client.
+**Important**: Be sure not to connect your client to the RedPitaya, but to "localhost" instead.
 
 ## Building the FPGA image
 
