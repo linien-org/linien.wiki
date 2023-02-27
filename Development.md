@@ -122,8 +122,16 @@ linien-server
 on the RePitaya.
 
 ## Testing
-Our tests are based on `pytest`. To run all tests locally with your current environment, run
+Our tests are based on `pytest`. Some tests have `misoc` as an additional requirement and we use the `pytest-plt` plugin. Install them via
+
+```bash
+pip install pytest-plt
+pip install git+https://github.com/m-labs/misoc
 ```
+
+To run all tests locally with your current environment, run
+
+```bash
 pytest . 
 ```
 from the project root. Note that some tests are very slow! You can deselect the slow tests with  the option`-m "not slow"`
