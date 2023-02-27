@@ -1,36 +1,19 @@
-## Cloning the repository
-
-```bash
-git clone https://github.com/linien-org/linien.git
-```
-
-Then, create a file named `checked_out_repo/linien/VERSION` which contains
-
-```
-dev
-```
-(no newlines).
-
-This ensures that local changes of the server's code are automatically uploaded to RedPitaya when you launch the client. Please note that this only works if `linien-server` is stopped and uninstalled from the RedPitaya which can be done via `ssh`.
-
 ## Setting up the development environment
 
-It is recommended to setup a dedicated devolpment python environment with the same package versions as the build environments used to create the standalone executables. To do so either use [virtualenv](https://pypi.org/project/virtualenv/) or a conda environment with Python 3.7.10. With conda, this is achieved by running
+It is recommended to setup a dedicated devolpment python environment to avoid any conflicts with other packages on your computer. To do so either use [virtualenv](https://pypi.org/project/virtualenv/) or a conda environment with Python >=3.8. With conda, this is achieved by running
 
-```
-conda create -n linien_dev python=3.7.10
+```bash
+conda create -n linien_dev python=3.10
 conda activate linien_dev
 ```
 
-All necessary packages can then be installed with the provided requirement files. To install all packages for running the client and GUI, the local server and packages for [linting](https://flake8.pycqa.org) and [code formatting](https://black.readthedocs.io/en/stable/) run
+We recommend to install packages for [linting](https://flake8.pycqa.org),[code formatting](https://black.readthedocs.io/en/stable/), [sorting imports](https://github.com/PyCQA/isort), [testing](https://docs.pytest.org) and [checking formatting automatically](https://pre-commit.com/) by running
 
+```bash
+pip install black isort pytest pre-commit
 ```
-pip install -r requirements_dev.txt
-```
 
-from within the python environment.
-
-To automatically checking commits for compliance with [black](https://black.readthedocs.io/en/stable/) code style and [isort](https://github.com/PyCQA/isort), run
+Note that the code in `gateware`, i.e. the `migen` code should not be formatted with black: the syntax of migen is too different from standard python that applying black leads to horrible formatting. This is recorded in the `pyproject.toml` but it might not be honored by your IDE.
 
 ```
 pre-commit install
@@ -38,11 +21,89 @@ pre-commit install
 
 from the repository's parent directory. If you don't adhere to these standards there is a bot roaming around on this repository that will complain!
 
-Note that the code in `gateware`, i.e. the `migen` code should not be formatted with black: the syntax of migen is too different from standard python that applying black leads to horrible formatting. This is recorded in the `pyproject.toml` but it might not be honored by your IDE.
 
-## Branching
+## Getting Linien
 
-We use [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) as a branching model. If you use the `git flow` addon: we use the standard settings except for a `v` as the tag prefix.
+Linien consists of four packages, `linien-common` (shared between server and client), `linien-client` (client components for communication with the RedPitaya), `linien-gui` (graphical interface on the client side) and `linien-server` (the components that run on the RedPitaya) that all reside inside the Linien repository. Below, we describe how to install the individual packages on your computer and RedPitaya, respectively.
+
+### Branching
+
+We use [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) as a branching model.
+
+If you use the `git flow` addon: we use the standard settings except for a `v` as the tag prefix.
+
+### Install Git LFS
+We use [Git LFS](https://git-lfs.com/) for storing the bitstream for the FPGA. Please make sure that it is installed prior to cloning the repository. Due to the very old Ubuntu version running the RedPitaya, Git LFS is not available there and it is thus necessary to manually copy `linien.bin` to the RedPitaya, see below.
+
+### On the development computer
+
+On your computer, run
+
+```bash
+git clone https://github.com/linien-org/linien.git
+cd linien
+git checkout develop
+pre-commit install # for automatically checking commits with isort and black
+```
+
+to clone the repostiory, checkout the development branch and configuring `pre-commit`. If you want to add a specific feature, please create a feature branch off of the `develop` branch (see [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow))
+
+By default, Linien makes sure that the server- and client-side match. This check is skipped if you use a development version: to achieve this, chage the version in all four `setup.py` inside the `linien-*` directories to something that contains the string `dev`, e.g. `0.6.0.dev`.
+
+Next, install the three client-side packages in editable mode using pip:
+
+```bash
+cd linien-common
+pip install -e .
+cd ../linien-client
+pip install -e .
+cd ../linien-gui
+pip install -e .
+```
+
+This allows you to modify the source code and automatically apply the chages without having the reinstall the packages every time.
+
+If everything worked, you should be able to run the GUI by simply running
+
+```bash
+linien
+```
+
+
+### On the RedPitaya
+
+Login to your RedPitaya via SSH and clone the repository as above:
+
+```bash
+git clone https://github.com/linien-org/linien.git
+cd linien
+git checkout develop
+```
+
+Since currently Git LFS is not available on the RedPitaya, you have to manually copy the file `linien-server/linien_server/linien.bin` from the development computer to the RedPitaya in order for the server to run.
+
+Again, change the version in the `setup.py` files inside `linien-common` and `linien-server` and install the packages in editable mode via
+
+```bash
+cd linien-common
+pip install -e .
+cd ../linien-server
+pip install -e .
+```
+
+In addition, you need to install some other requirements by running
+
+```bash
+bash linien-server/linien_server/linien_install_requirements.sh
+```
+
+Once this is done, you should be able to run the server via^
+
+```bash
+linien-server
+```
+
+on the RePitaya.
 
 ## Testing
 Our tests are based on `pytest`. To run all tests locally with your current environment, run
