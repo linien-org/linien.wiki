@@ -144,26 +144,21 @@ For development purposes, you can run the first two components on your local mac
 
 ## Running the code
 
-**Note: ** This section seems to be outdated. Until it is updated, have a look at [this issue](https://github.com/linien-org/linien/issues/300) for instructions.
+After installation (see above), the Linien server can be started either by running `linien-server` or `linien_start_server.sh`. The latter disables ethernet blinking and runs `linien-server` inside a screen session. You can check whether this works by running `screen -ls`: there should be a session `linien-server`. To attach the session, use `screen -r linien-server`.
 
-Before running the development version check that no production version of the server is running on the RedPitaya by executing `linien_stop_server` on the RedPitaya. Now you need to have an FPGA bitstream at `linien/server/linien.bin`. You have two choices:
-* [Build the gateware](#building-the-fpga-image): this makes sense if you want to change the FPGA programming.
-* Use the gateware of the latest release: if you just want to work on the python client or server code without touching the FPGA gateware, this approach is right for you as it is way easier:
-    * Install linien-server using pip: `pip3 install linien-server`
-    * Find out where it was installed to: `python3 -c "import linien; print(linien.__path__)"`
-    * In that folder go to linien/server and copy this file to your development server folder.
+On the client-side, the GUI can be started by simply calling `linien`. The server will automatically be started upon connection. However, development versions have to be installed manually first (see above).
 
-Now you can launch the client
+### Run a fake server
 
-```
-python3 linien/gui/app.py
+For testing purposes, you can run a "fake" server on your computer with
+
+```bash
+linien-server --fake
 ```
 
-and you can connect to your RedPitaya.
-If you have set `checked_out_repo/linien/VERSION` to dev ([see above](#development)), this automatically uploads your local code to the RedPitaya and starts the server.
-The FPGA bitstream will also be transferred to the RedPitaya and loaded on the FPGA.
+after installation of the `linien-server` package on the computer (see above). Use `localhost` as the target address in the GUI.
 
-## Run server locally
+### Run server locally
 
 ** Note: **: This does currently (v0.6.0) not seem to work, see issue [#309](https://github.com/linien-org/linien/issues/309).
 
@@ -177,81 +172,29 @@ Now, you can start the client.
 
 **Important**: Be sure not to connect your client to the RedPitaya, but to "localhost" instead.
 
-## Building the FPGA image
+### Building the FPGA image
 
-For building the FPGA image, you need to install Xilinx Vivado first. Then, call `scripts/build_fpga_image.sh`. In the end, the bitstream is located at `linien/server/linien.bin`. **Note**: So far, this was tested only with Linux. It should work on Windows 10, though, when calling the script inside Windows Powershell.
+For building the FPGA image, you need to install Xilinx Vivado first. Then, call `scripts/build_fpga_image.sh`. In the end, the bitstream is located at `linien/server/linien.bin`.
 
-## Setting up a Linux build system
-
-The Linux version currently cannot be built with a Github action but has to be built manually. 
+**Note**: So far, this was tested only with Linux. It should work on Windows 10, though, when calling the script inside Windows Powershell.
 
 
-Currently we use virtual machines / docker images based on ubuntu 20.04. In both cases it is important to install some dependencies:
+### Building the Linux client
+
+The Linux version currently cannot be built with a Github action but has to be built manually, see [#263](https://github.com/linien-org/linien/issues/263).
+
+Currently we use virtual machines based on ubuntu 20.04. It is important to install some dependencies:
 
 ```
 sudo apt-get install qttools5-dev-tools binutils
 ```
 
-One option for a VM is to use a webtop that can be accessed via the browser. Here is a possible `docker-compose.yaml`:
+Install `linien-common`, `linien-client` and `linien-server` as described above. In addition, install PyInstaller with `pip install pyinstaller`.
 
-```
-version: "2.1"
+The GUI can then be built with
 
-services:
-  webtop:
-    image: lscr.io/linuxserver/webtop:ubuntu-xfce
-    container_name: webtop
-    security_opt:
-      - seccomp:unconfined #optional
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Berlin
-      - SUBFOLDER=/ #optional
-      - KEYBOARD=en-us-qwerty #optional
-    volumes:
-      - webtop-data:/config
-    ports:
-      - 3001:3000
-    shm_size: "1gb" #optional
-    restart: no
-
-volumes:
-  webtop-data:
+```bash
+cd linien-gui
+pyinstaller pyinstaller.spec
 ```
 
-
-## Releasing a new version
-
-First, update the version number in the `checked_out_repo/linien/VERSION` file. Then you can build and upload the package to pypi using `scripts/upload_pypi.sh`. Finally, build the standalone client using `build_standalone_client.sh` (you have
-to do this on the platform you want to build the standalone client for). When on Windows 10, both scripts have to be started in Windows Powershell.
-
-### Checklist
-
-* Document changes in `CHANGELOG.md`
-* Update `linien/VERSION` file
-  * For development versions use a name like `0.4.3.dev1`
-* If required: `scripts/build_fpga_image.sh`
-* Upload to test.pypi.org using `upload_pypi.sh`
-  * Install server on RP manually: `pip3 install -i https://test.pypi.org/simple/ linien-server==NEWVERSION`
-  * Install client manually: `pip3 install -i https://test.pypi.org/simple/ linien==NEWVERSION`
-  * Test
-* Upload to regular pypi.org using `upload_pypi.sh`
-* Build standalone client
-  * Linux: Use Ubuntu VM
-  * Windows: Use Github actions
-* Create a github release
-* In the end: Update `latest_version` file in linien repository such that old clients are informed of the new version
-
-### Deprecated: flathub release
-
-
-* Flathub release:
-  * Corresponding repo is https://github.com/flathub/io.github.hermitdemschoenenleben.linien.git
-  * Edit `io.github.hermitdemschoenenleben.linien.metainfo.xml`: Create a new `<release>` entry
-  * `python3-linien.json`:
-    * Modify this line: `"echo '0.4.2' > linien/VERSION"`
-    * Specify the corresponding commit
-  * `git push`
-  * Build should appear here: https://flathub.org/builds/
-  * In the end should be available here: https://flathub.org/apps/details/io.github.hermitdemschoenenleben.linien
