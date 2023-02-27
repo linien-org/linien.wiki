@@ -86,10 +86,12 @@ Again, change the version in the `setup.py` files inside `linien-common` and `li
 
 ```bash
 cd linien-common
-pip install -e .
+pip3 install -e .
 cd ../linien-server
-pip install -e .
+pip3 install -e .
 ```
+
+Note that `pip3` has to be used specifically.
 
 In addition, you need to install some other requirements by running
 
