@@ -168,9 +168,7 @@ after installation of the `linien-server` package on the computer (see above). U
 
 ### Run server locally
 
-** Note: **: This does currently (v0.6.0) not seem to work, see issue [#309](https://github.com/linien-org/linien/issues/309).
-
-For debugging it may be helpful to execute the server component on your machine (e.g. if you want to work on the autolock and want to plot the spectra). In order to make this work, you have to start `/linien/server/acquisition_process.py` on your RedPitaya using SSH. This process provides remote access to the FPGA registers. Then, you can run the server locally and connect to the FPGA registers:
+For debugging it may be helpful to execute the server component on your machine (e.g. if you want to work on the autolock and want to plot the spectra). In order to make this work, you have to run `python3 linien-server/linien_server/acquisition/service.py` on your RedPitaya using SSH. This process provides remote access to the FPGA registers. Then, you can run the server locally and connect to the FPGA registers:
 
 ```
 linien-server --remote-rp=root:password@rp-f0xxxx.local
