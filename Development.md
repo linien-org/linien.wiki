@@ -32,8 +32,16 @@ We use [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gi
 
 If you use the `git flow` addon: we use the standard settings except for a `v` as the tag prefix.
 
-### Install Git LFS
-We use [Git LFS](https://git-lfs.com/) for storing the bitstream for the FPGA. Please make sure that it is installed prior to cloning the repository. Due to the very old Ubuntu version running the RedPitaya, Git LFS is not available there and it is thus necessary to manually copy `linien.bin` to the RedPitaya, see below.
+### Install Git LFS and the GH CLI
+We use [Git LFS](https://git-lfs.com/) for storing the bitstream for the FPGA. Please make sure that it is installed prior to cloning the repository. Install it on RedPitaya OS 2.0 with
+
+```bash
+apt install git-lfs
+```
+
+Due to the very old Ubuntu version shipping with RedPitaya OS 1.0, Git LFS is not available there and it is thus necessary to manually copy `linien.bin` to the RedPitaya, see below.
+
+For authentication, install the Github CLI following [these instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) and log in with `gh auth login`.
 
 ### On the development computer
 
@@ -43,7 +51,7 @@ On your computer, run
 git clone https://github.com/linien-org/linien.git
 cd linien
 git checkout develop
-pre-commit install # for automatically checking commits with isort and black
+pre-commit install # for automatically checking commits with isort, black and flake8
 ```
 
 to clone the repostiory, checkout the development branch and configuring `pre-commit`. If you want to add a specific feature, please create a feature branch off of the `develop` branch (see [git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow))
